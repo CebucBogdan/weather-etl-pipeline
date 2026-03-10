@@ -1,1 +1,1 @@
-# wether-etl-pipeline
+# weather-etl-pipeline

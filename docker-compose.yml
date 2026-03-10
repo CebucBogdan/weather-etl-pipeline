@@ -1,0 +1,33 @@
+services:
+  # Python collector service - runs to collect data
+  collector:
+    build:
+      context: .
+      dockerfile: docker/collector.Dockerfile
+    container_name: weather_collector
+    volumes:
+      - ./data:/data
+
+  # dbt service for transformations
+  dbt:
+    build:
+      context: .
+      dockerfile: docker/dbt.Dockerfile
+    container_name: weather_dbt
+    volumes:
+      - ./data:/data
+      - ./dbt_project:/dbt_project
+    working_dir: /dbt_project
+
+  # Streamlit dashboard service
+  dashboard:
+    build:
+      context: .
+      dockerfile: docker/dashboard.Dockerfile
+    container_name: weather_dashboard
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./dashboard:/app/dashboard
+    working_dir: /app

@@ -1,0 +1,18 @@
+# dbt project configuration
+name: 'weather_pipeline'
+version: '1.0.0'
+config-version: 2
+
+# Profile configuration
+profile: 'weather_pipeline'
+
+# Models configuration
+models:
+  weather_pipeline:
+    +materialized: table
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table

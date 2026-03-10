@@ -1,0 +1,44 @@
+# dbt sources configuration
+version: 2
+
+sources:
+  - name: raw
+    schema: main
+    tables:
+      - name: raw_weather
+        description: "Raw weather data from Open-Meteo API"
+        columns:
+          - name: id
+            description: "Primary key"
+          - name: city
+            description: "City name"
+          - name: country
+            description: "Country name"
+          - name: timestamp
+            description: "Timestamp of the weather observation"
+          - name: latitude
+            description: "Latitude of the location"
+          - name: longitude
+            description: "Longitude of the location"
+          - name: variable
+            description: "Weather variable name"
+          - name: value
+            description: "Weather variable value"
+          - name: unit
+            description: "Unit of measurement"
+          - name: created_at
+            description: "Record creation timestamp"
+      
+      - name: dim_locations
+        description: "Location dimension table"
+        columns:
+          - name: city
+            description: "City name (primary key)"
+          - name: country
+            description: "Country name"
+          - name: latitude
+            description: "Latitude of the location"
+          - name: longitude
+            description: "Longitude of the location"
+          - name: created_at
+            description: "Record creation timestamp"

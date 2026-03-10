@@ -1,0 +1,8 @@
+# dbt profiles configuration for DuckDB
+weather_pipeline:
+  target: duckdb
+  outputs:
+    duckdb:
+      type: duckdb
+      path: "../data/weather_latest.duckdb"
+      threads: 4
